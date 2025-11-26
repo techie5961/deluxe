@@ -74,7 +74,7 @@ class UsersPostRequestController extends Controller
             ]);
         }
         if(Hash::check(request()->input('password'),$select->password)){
-            Auth::guard('users')->loginUsingId($select->id);
+            Auth::guard('users')->loginUsingId($select->id,true);
             DB::table('logs')->insert([
                 'user_id' => Auth::guard('users')->user()->id,
                 'ip' => request()->ip(),

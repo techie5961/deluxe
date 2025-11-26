@@ -42,7 +42,7 @@ footer{
     right:0;
 }
 footer .navs{
-    background:rgba(255,255,255,0.1);
+    background:var(--bg-light);
     
 
 }
@@ -82,7 +82,7 @@ footer .navs{
     flex-direction:row;
     align-items:center;
     height:50px;
-    background:rgba(255,255,255,0.2);
+    background:var(--bg-light);
       border-radius:10px;
       font-weight:bold;
       color:white;
@@ -90,8 +90,8 @@ footer .navs{
       position:relative;
 }
 .cont:hover{
-    border:0.1px solid var(--primary);
-    box-shadow: 0 0 0 4px rgba(100,255,100,0.1);
+    border:1px solid #708090;
+    /* box-shadow: 0 0 0 4px rgba(100,255,100,0.1); */
 }
 .cont .inp{
     width:100%;

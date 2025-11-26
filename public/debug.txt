@@ -41,7 +41,7 @@
             </div>
             <div class="column">
                 <span class="text-small">{{ Auth::guard('users')->user()->email }}</span>
-                <strong class="left-auto">&#8358;{{ number_format($amount,2) }}</strong>
+                <strong class="m-left-auto">&#8358;{{ number_format($amount,2) }}</strong>
             </div>
 
         </div>

@@ -14,7 +14,7 @@
            <div class="card">
             <div class="row g-10 space-between">
                 <div class="photo" style="background-image: url('{{ asset('images/users/'.$data->user->photo.'') }}')"></div>
-                <div class="column right-auto">
+                <div class="column m-right-auto">
                     <b class="font-1"><a class="c" href="{{ url('admins/user?id='.$data->user_id.'') }}">{{ $data->user->username }}</a></b>
                     <div class="row align-center">
                         <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="#708090" viewBox="0 0 256 256"><path d="M128,40a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,40Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,216ZM173.66,90.34a8,8,0,0,1,0,11.32l-40,40a8,8,0,0,1-11.32-11.32l40-40A8,8,0,0,1,173.66,90.34ZM96,16a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,16Z"></path></svg>
@@ -26,41 +26,41 @@
             <hr>
             <div class="row w-full space-between g-5">
                <div class="column">
-                <b class="c-primary right-auto text-start">{{ $data->json->name }}</b>
-                <span class="text-light right-auto">Product Name</span>
+                <b class="c-primary m-right-auto text-start">{{ $data->json->name }}</b>
+                <span class="text-light m-right-auto">Product Name</span>
                </div>
                <div class="column">
-                <b class="c-primary left-auto text-end">&#8358;{{ number_format($data->json->price,2) }}</b>
-                <span class="text-light text-end left-auto">Purchased for</span>
+                <b class="c-primary m-left-auto text-end">&#8358;{{ number_format($data->json->price,2) }}</b>
+                <span class="text-light text-end m-left-auto">Purchased for</span>
                </div>
             </div>
              <div class="row w-full space-between g-5">
                <div class="column">
-                <b class="c-primary right-auto text-start">&#8358;{{ number_format($data->json->return,2) }}</b>
-                <span class="text-light right-auto">Daily Income</span>
+                <b class="c-primary m-right-auto text-start">&#8358;{{ number_format($data->json->return,2) }}</b>
+                <span class="text-light m-right-auto">Daily Income</span>
                </div>
                <div class="column">
-                <b class="c-primary left-auto text-end">&#8358;{{ number_format($data->json->return*$data->json->validity,2) }}</b>
-                <span class="text-light text-end left-auto">Total Income</span>
+                <b class="c-primary m-left-auto text-end">&#8358;{{ number_format($data->json->return*$data->json->validity,2) }}</b>
+                <span class="text-light text-end m-left-auto">Total Income</span>
                </div>
             </div>
             <div class="row w-full space-between g-5">
                <div class="column">
-                <b class="c-primary right-auto text-start">{{ $data->status == 'active' ? $data->next_income : 'Expired' }}</b>
-                <span class="text-light right-auto">Next Income</span>
+                <b class="c-primary m-right-auto text-start">{{ $data->status == 'active' ? $data->next_income : 'Expired' }}</b>
+                <span class="text-light m-right-auto">Next Income</span>
                </div>
                <div class="column">
-                <b class="c-primary left-auto text-end">{{ $data->expires }}</b>
-                <span class="text-light text-end left-auto">{{ $data->status == 'expired' ? 'Expired on' : 'Expires' }}</span>
+                <b class="c-primary m-left-auto text-end">{{ $data->expires }}</b>
+                <span class="text-light text-end m-left-auto">{{ $data->status == 'expired' ? 'Expired on' : 'Expires' }}</span>
                </div>
             </div>
            @if ($data->status !== 'expired')
            <hr class="gradient">
                @if ($data->status == 'active')
                     
-            <button onclick="AlterProduct('suspend','{{ url('admins/product/alter?status='.$data->status.'&id='.$data->id.'') }}')" class="btn-gold left-auto">Suspend</button>
+            <button onclick="AlterProduct('suspend','{{ url('admins/product/alter?status='.$data->status.'&id='.$data->id.'') }}')" class="btn-gold m-left-auto">Suspend</button>
                @else
-                  <button onclick="AlterProduct('active','{{ url('admins/product/alter?status='.$data->status.'&id='.$data->id.'') }}')" class="btn-green left-auto">Re-Enable</button>
+                  <button onclick="AlterProduct('active','{{ url('admins/product/alter?status='.$data->status.'&id='.$data->id.'') }}')" class="btn-green m-left-auto">Re-Enable</button>
               
                @endif
            @endif

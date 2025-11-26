@@ -20,10 +20,10 @@
  
     <section class="w-full p-10 g-10 column pc-grid pc-grid-2">
       
-                <div class="card grid-full">
+                <div class="column p-10 bg-light grid-full w-full br-10 g-10">
                     <div class="row w-full g-10 space-between">
                         <div class="photo" style="background-image:url('{{ asset('images/users/'.$user->photo.'') }}')"></div>
-                    <div class="column right-auto">
+                    <div class="column m-right-auto">
                       <div class="row g-5 align-center"><b>{{ ucfirst($user->username) }}</b>@if ($user->type === 'promoter')
                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#ffd700" viewBox="0 0 256 256"><path d="M248,80a28,28,0,1,0-51.12,15.77l-26.79,33L146,73.4a28,28,0,1,0-36.06,0L85.91,128.74l-26.79-33a28,28,0,1,0-26.6,12L47,194.63A16,16,0,0,0,62.78,208H193.22A16,16,0,0,0,209,194.63l14.47-86.85A28,28,0,0,0,248,80ZM128,40a12,12,0,1,1-12,12A12,12,0,0,1,128,40ZM24,80A12,12,0,1,1,36,92,12,12,0,0,1,24,80ZM220,92a12,12,0,1,1,12-12A12,12,0,0,1,220,92Z"></path></svg>
                       @endif</div> 
@@ -34,24 +34,24 @@
                     </div>
                     <hr>
                     <div class="grid grid-2 no-select g-10 w-full">
-                        <div class="bg-dim p-10 w-full align-center br-10 column align-center">
+                        <div class="bg p-10 w-full align-center br-10 column align-center">
                             <b class="c-primary">Deposit Balance</b>
                             <b class="font-1">&#8358;{{ number_format($user->deposit,2) }}</b>
                         </div>
-                         <div class="bg-dim p-10 w-full align-center text-center br-10 column align-center">
+                         <div class="bg p-10 w-full align-center text-center br-10 column align-center">
                             <b class="c-primary">Withdraw Balance</b>
                             <b class="font-1">&#8358;{{ number_format($user->withdrawal,2) }}</b>
                         </div>
-                         <div class="bg-dim p-10 w-full align-center br-10 column align-center">
+                         <div class="bg p-10 w-full align-center br-10 column align-center">
                             <b class="c-primary">Total Deposit</b>
                             <b class="font-1">&#8358;{{ number_format($user->total_deposit,2) }}</b>
                         </div>
-                         <div class="bg-dim p-10 w-full align-center text-center br-10 column align-center">
+                         <div class="bg p-10 w-full align-center text-center br-10 column align-center">
                             <b class="c-primary">Total Withdrawn</b>
                             <b class="font-1">&#8358;{{ number_format($user->total_withdrawn,2) }}</b>
                         </div>
                     </div>
-                    <div class="column bg-dim br-10 w-full p-10">
+                    <div class="column bg br-10 w-full p-10">
                          <div class="row w-full g-10">
                         <strong class="c-primary">Uniqid:</strong>
                         <b>{{ $user->uniqid ?? '' }}</b>
@@ -107,13 +107,13 @@
                    
                     </div>
                    @if ($user->type == 'promoter')
-                        <button onclick="window.location.href='{{ url('admins/get/mark/as/promoter?user_id='.$user->id.'') }}'" class="btn-gold left-auto">UnMark As Promoter</button>
+                        <button onclick="window.location.href='{{ url('admins/get/mark/as/promoter?user_id='.$user->id.'') }}'" class="btn-gold m-left-auto">UnMark As Promoter</button>
                    @else
-                        <button onclick="window.location.href='{{ url('admins/get/mark/as/promoter?user_id='.$user->id.'') }}'" class="btn-green left-auto">Mark As Promoter</button>
+                        <button onclick="window.location.href='{{ url('admins/get/mark/as/promoter?user_id='.$user->id.'') }}'" class="btn-green m-left-auto">Mark As Promoter</button>
                    @endif
                    <div class="row w-full space-between g-10">
-                     <a href="{{ url('admins/ban/user?id='.$user->id.'') }}" class="c-gold">{{ $user->status == 'active' ? 'Ban User' : 'UnBan User' }}</a>
-                     <a target="_blank" href="{{ url('admins/login/as/user?id='.$user->id.'') }}" class="c-gold">Login as User</a>
+                     <a href="{{ url('admins/ban/user?id='.$user->id.'') }}" class="btn-red-3d no-u clip-5 br-5">{{ $user->status == 'active' ? 'Ban User' : 'UnBan User' }}</a>
+                     <a target="_blank" href="{{ url('admins/login/as/user?id='.$user->id.'') }}" class="btn-blue-3d no-u clip-5 br-5">Login as User</a>
              
                    </div>
                 </div>

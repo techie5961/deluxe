@@ -106,7 +106,7 @@ Route::prefix('users')->group(function(){
     Route::get('daily/check/in',[
         UsersGetRequestController::class,'CheckIn'
     ]);
-    Route::get('deposit/pay',[
+    Route::get('deposit/checkout',[
         UsersDashboardController::class,"DepositPay"
     ]);
     

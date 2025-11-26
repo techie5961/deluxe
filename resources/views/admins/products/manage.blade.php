@@ -12,8 +12,8 @@
         @else
            <strong class="desc grid-full text-gradient">Manage Products</strong>
             @foreach ($products as $data)
-                <div class="card">
-            <div class="w-full br-10 bg-image h-150" style="background-image:url('{{ asset('products/'.$data->photo.'') }}')"></div>
+                <div class="column p-10 bg-light w-full br-10 g-10">
+           <img src="{{ asset('products/'.$data->photo.'') }}" alt="" class="h-100 w-100 br-10">
         <hr>
         <div class="row space-between w-full g-10 align-center">
             <div class="column">
@@ -21,8 +21,8 @@
                 <span class="text-light">Product Name</span>
             </div>
                <div class="column">
-                <strong class="c-primary left-auto">&#8358;{{ number_format($data->price,2) }}</strong>
-                <span class="text-light left-auto">Product Price</span>
+                <strong class="c-primary m-left-auto">&#8358;{{ number_format($data->price,2) }}</strong>
+                <span class="text-light m-left-auto">Product Price</span>
             </div>
         </div>
         <div class="row space-between w-full g-10 align-center">
@@ -31,8 +31,8 @@
                 <span class="text-light">Daily Return</span>
             </div>
                <div class="column">
-                <strong class="c-primary left-auto">{{ number_format($data->validity) }} days</strong>
-                <span class="text-light left-auto">Product Validity</span>
+                <strong class="c-primary m-left-auto">{{ number_format($data->validity) }} days</strong>
+                <span class="text-light m-left-auto">Product Validity</span>
             </div>
         </div>
          <div class="row space-between w-full g-10 align-center">
@@ -41,8 +41,8 @@
                 <span class="text-light">Purchase Limit</span>
             </div>
                <div class="column">
-                <strong class="c-primary left-auto">{{ $data->date }}</strong>
-                <span class="text-light left-auto">Created On</span>
+                <strong class="c-primary m-left-auto">{{ $data->date }}</strong>
+                <span class="text-light m-left-auto">Created On</span>
             </div>
         </div>
         <hr class="gradient">

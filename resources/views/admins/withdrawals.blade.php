@@ -3,7 +3,7 @@
     Withdrawals
 @endsection
 @section('main')
-    <section class="column p-10 w-100 no-select g-10">
+    <section class="column p-10 w-full no-select g-10">
         <div class="card">
            <div class="row space-between align-center">
              <div class="column">
@@ -54,7 +54,7 @@
          ])
        @else
            @foreach ($trx as $data)
-                <div class="card">
+             <div class="column p-10 bg-light w-full br-10 g-10">
             <div class="row g-10">
                 <div style="background-image:url('{{ asset('images/users/'.($data->user->photo ?? 'avatar.svg').'') }}')" class="photo"></div>
                <div class="column g-5">
@@ -68,7 +68,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="CurrentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"></path></svg>
                     Submitted {{ $data->frame ?? '' }}</span>
                </div>
-               <div class="status {{ $data->status == 'success' ? 'green' : ($data->status == 'pending' ? 'gold' : 'red') }} left-auto">{{ $data->status ?? '' }}</div>
+               <div class="status {{ $data->status == 'success' ? 'green' : ($data->status == 'pending' ? 'gold' : 'red') }} m-left-auto">{{ $data->status ?? '' }}</div>
             </div>
             <hr>
             <strong class="desc c-gold">{{ ucfirst($data->type) }}</strong>
@@ -76,12 +76,12 @@
                 @case('deposit')
                       <div class="grid grid-2 g-10 break-word">
                <div class="column w-full g-5">
-                 <span class="u right-auto">Bank Sent From</span>
+                 <span class="u m-right-auto">Bank Sent From</span>
                 <b class="right-auto">{{ ucfirst($data->json->bank_name ?? 'Automatic') }}</b>
                </div>
                 <div class="column w-full g-5">
-                 <span class="u left-auto">Name on Account</span>
-                <b class="left-auto">{{ ucfirst($data->json->account_name ?? 'automatic') }}</b>
+                 <span class="u m-left-auto">Name on Account</span>
+                <b class="m-left-auto">{{ ucfirst($data->json->account_name ?? 'automatic') }}</b>
                </div>
             </div>
               <div class="grid grid-2 g-10 break-word">
@@ -91,22 +91,22 @@
                 <b class="{{ $data->class == 'credit' ? 'c-green' : 'c-red' }}">{{ ucfirst($data->class) }}</b>
                </div>
             </div>
-            <strong class="desc left-auto c-green">&#8358;{{ number_format($data->amount,2) }}</strong>
+            <strong class="desc m-left-auto c-green">&#8358;{{ number_format($data->amount,2) }}</strong>
                     @break
                 @case('withdrawal')
                       <div class="grid grid-2 g-10 break-word">
                <div class="column w-full g-5">
-                 <span class="u right-auto">Bank Name</span>
+                 <span class="u m-right-auto">Bank Name</span>
                 <b class="right-auto">{{ Banks()->{$data->json->bank_key}->name }}</b>
                </div>
                 <div class="column w-full g-5">
-                 <span class="u left-auto">Account Number</span>
-                <b class="left-auto">{{ ucfirst($data->json->account_name ?? '') }}</b>
+                 <span class="u m-left-auto">Account Number</span>
+                <b class="m-left-auto">{{ ucfirst($data->json->account_name ?? '') }}</b>
                </div>
             </div>
               <div class="grid grid-2 g-10 break-word">
                <div class="column w-full g-5">
-                 <span class="u right-auto">Account Number</span>
+                 <span class="u m-right-auto">Account Number</span>
                 <b class="right-auto  row align-center g-5">{{ $data->json->account_number ?? '' }}
 
                     <svg onclick="copy('{{ $data->json->account_number ?? '' }}')" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="CurrentColor" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path></svg>
@@ -114,10 +114,10 @@
                </div>
                 <div class="column w-full g-5">
                 
-                <b class="left-auto {{ $data->class == 'credit' ? 'c-green' : 'c-red' }}">{{ ucfirst($data->class) }}</b>
+                <b class="m-left-auto {{ $data->class == 'credit' ? 'c-green' : 'c-red' }}">{{ ucfirst($data->class) }}</b>
                </div>
             </div>
-            <strong class="desc left-auto c-green">&#8358;{{ number_format($data->amount,2) }}</strong>
+            <strong class="desc m-left-auto c-green">&#8358;{{ number_format($data->amount,2) }}</strong>
                     @break
                 @default
                     <div class="grid grid-2 g-10 break-word">
@@ -126,7 +126,7 @@
                 
                 <b class="{{ $data->class == 'credit' ? 'c-green' : 'c-red' }}">{{ ucfirst($data->class) }}</b>
                </div>
-               <strong class="desc left-auto c-green">&#8358;{{ number_format($data->amount,2) }}</strong>
+               <strong class="desc m-left-auto c-green">&#8358;{{ number_format($data->amount,2) }}</strong>
             </div>
             
             @endswitch
@@ -134,10 +134,10 @@
            @if ($data->status == 'pending')
                 <hr>
             <div class="row space-between w-full g-10">
-                 <button onclick="GetRequest(event,'{{ url()->to('admins/get/transactions/popup/render?action=approve&id='.$data->id.'') }}',MyFunc.CallBack)" class="btn-green left-auto">
+                 <button onclick="GetRequest(event,'{{ url()->to('admins/get/transactions/popup/render?action=approve&id='.$data->id.'') }}',this,MyFunc.CallBack)" class="btn-green m-left-auto">
                     Approve
                 </button>
-                <button  onclick="GetRequest(event,'{{ url()->to('admins/get/transactions/popup/render?action=reject&id='.$data->id.'') }}',MyFunc.CallBack)" class="btn-red">
+                <button  onclick="GetRequest(event,'{{ url()->to('admins/get/transactions/popup/render?action=reject&id='.$data->id.'') }}',this,MyFunc.CallBack)" class="btn-red">
                     Reject
                 </button>
             </div>

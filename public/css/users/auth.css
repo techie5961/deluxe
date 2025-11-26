@@ -23,27 +23,27 @@
     box-shadow:0 0 10px var(--primary);
  }
  .cont{
-    border:1px solid var(--primary);
+    border:1px solid var(--bg-lighter);
     background:inherit;
     height:50px;
     border-radius:5px;
     color:white;
-    background:rgba(255,255,255,0.1);
+    background:var(--bg-light);
     
     align-items:center;
     position:relative;
  }
  .cont:hover{
-    border:1px solid var(--primary);
-    box-shadow: 0 0 0 2px var(--primary-transparent);
+    border:1px solid #708090;
+   
  }
  button.post{
     width:100%;
     height:50px;
-    font-family:poppins;
+    /* font-family:poppins; */
     padding:10px;
     border:none;
-    background:radial-gradient(circle at 10% 10%, transparent,var(--primary),var(--primary));
+   
  }
  input{
     background:transparent;

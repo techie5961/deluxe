@@ -10,12 +10,12 @@
             'null' => 'You Havent referred any user yet'
           ])
       @else
-            <strong class="desc c-primary grid-full">My Team</strong>
+            <strong class="desc grid-full">My Team</strong>
             @foreach ($referrals as $data)
-                <div class="bg-dim w-full p-10 column g-10 br-10">
+                <div class="bg-light w-full p-10 column g-10 br-10">
                     <div class="row g-10 space-between">
                         <div style="background-image:url('{{ asset('images/users/'.$data->photo.'') }}')" class="photo"></div>
-                        <div class="column right-auto">
+                        <div class="column m-right-auto">
                             <strong>{{ ucfirst($data->username) }}</strong>
                             <span class="text-small text-dim text-light row align-center">
                                 Registered {{ $data->frame }}
@@ -26,12 +26,12 @@
                     <hr class="gradient">
                     <div class="row space-between w-full g-10">
                         <div class="column">
-                            <strong class="font-1 c-primary text-start">&#8358;{{ number_format($data->total_purchase,2) }}</strong>
-                            <span class="text-light right-auto text-dim">Total Purchase</span>
+                            <strong class="font-1 text-start">&#8358;{{ number_format($data->total_purchase,2) }}</strong>
+                            <span class="text-light m-right-auto text-dim">Total Purchase</span>
                         </div>
                          <div class="column">
-                            <strong class="font-1 left-auto c-primary text-start">&#8358;{{ number_format($data->total_commission,2) }}</strong>
-                            <span class="text-light left-auto text-dim">Total Commission</span>
+                            <strong class="font-1 m-left-auto text-start">&#8358;{{ number_format($data->total_commission,2) }}</strong>
+                            <span class="text-light m-left-auto text-dim">Total Commission</span>
                         </div>
                     </div>
                 </div>

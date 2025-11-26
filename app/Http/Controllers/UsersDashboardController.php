@@ -27,7 +27,9 @@ class UsersDashboardController extends Controller
     } 
     // deposit
     public function Deposit(){
-        return view('users.deposit');
+        return view('users.deposit',[
+            'auto' => DB::table('products')->orderBy('price','asc')->get()
+        ]);
     }
        // withdraw
     public function Withdraw(){

@@ -9,35 +9,38 @@
             'null' => 'No Products Available'
            ])
        @else
-            <strong class="desc grid-full c-primary">Available Products</strong>
+            <strong class="desc grid-full ">Available Products</strong>
        @foreach ($products as $data)
-            <div class="w-full bg-dim p-10 column g-10 br-10">
-           <div style="height:100px;background-image:url('{{ asset('products/'.$data->photo.'') }}')" class="bg-image br-10 w-full"></div>
+            <div class="w-full bg-light p-10 column g-10 br-10">
+          <div class="w-full row space-between">
+             <img src="{{ asset('products/'.$data->photo.'') }}" alt="" class="w-100 br-10 h-100">
+           <div class="w-fit h-fit clip-5 br-5 p-10 bg-green c-white">Available</div>
+          </div>
         <hr class="gradient">
       <div class="row space-between w-full g-10">
         <div class="column g-5">
-              <strong class="font-1 c-primary">{{ $data->name }}</strong>
+              <strong class="font-1 ">{{ $data->name }}</strong>
               <span class="text-light text-dim">Product Name</span>
         </div>
          <div class="column g-5">
-              <strong class="font-1 c-primary left-auto">&#8358;{{ number_format($data->return,2) }}</strong>
-              <span class="text-light text-dim left-auto">Daily Earnings</span>
+              <strong class="font-1  m-left-auto">&#8358;{{ number_format($data->return,2) }}</strong>
+              <span class="text-light text-dim m-left-auto">Daily Earnings</span>
         </div>
       </div>
       <div class="row space-between w-full g-10">
         <div class="column g-5">
-              <strong class="font-1 c-primary">&#8358;{{ number_format($data->return*$data->validity,2) }}</strong>
+              <strong class="font-1 ">&#8358;{{ number_format($data->return*$data->validity,2) }}</strong>
               <span class="text-light text-dim">Total Earnings</span>
         </div>
          <div class="column g-5">
-              <strong class="font-1 text-gradient c-primary left-auto">{{ number_format($data->validity) }} Days</strong>
-              <span class="text-light text-dim left-auto">Lifespan</span>
+              <strong class="font-1 text-gradient  m-left-auto">{{ number_format($data->validity) }} Days</strong>
+              <span class="text-light text-dim m-left-auto">Lifespan</span>
         </div>
       </div>
       <hr>
       <div class="row space-between">
-        <strong class="desc c-primary">&#8358;{{ number_format($data->price,2) }}</strong>
-        <button onclick="GetRequest(event,'{{ url('users/get/products/purchase?id='.$data->id.'') }}',MyFunc.CallBack)" style="width:fit-content;height:fit-content;" class="btn p-10 btn-gradient"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#000000" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm-88,96A48.05,48.05,0,0,1,80,88a8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0A48.05,48.05,0,0,1,128,136Z"></path></svg>Purchase</button>
+        <strong class="desc ">&#8358;{{ number_format($data->price,2) }}</strong>
+        <button onclick="GetRequest(event,'{{ url('users/get/products/purchase?id='.$data->id.'') }}',this,MyFunc.CallBack)" style="width:fit-content;height:fit-content;" class="btn clip-0 br-0 p-10 btn-gradient"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#000000" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm-88,96A48.05,48.05,0,0,1,80,88a8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0A48.05,48.05,0,0,1,128,136Z"></path></svg>Purchase</button>
       </div>
       
         </div>
